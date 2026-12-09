@@ -1,18 +1,69 @@
 {% extends 'base.html.twig' %}
 
-{% block body %}   
-    <h1>{{ title }}</h1>
-   <img src="/images/photo.jpeg" class="img-fluid rounded" style="max-width: 200px;" alt="Ma photo">
-    <p>
-        Je m'appelle Mohamed Diallo, je viens du Sénégal et je suis étudiant en
-        première année de BUT Réseaux et Télécommunications à Roanne (France).
-        Je m'intéresse aux réseaux, à l'administration systèmes et au développement web.
-        Je recherche une alternance pour mettre en pratique mes compétences
-        et découvrir le métier.
-    </p>
-        <h2>Expériences</h2>
-    <p>
-        SAE 1.03 : audit WiFi, devis et recette de câblage.
-        <a href="/sae103">Voir le détail</a>
-    </p>
+{% block title %}Mon CV - Mohamed Diallo{% endblock %}
+
+{% block body %}
+    <div class="container p-4 mb-4 border rounded">
+        <div class="row align-items-center">
+            <div class="col-md-3 text-center mb-3 mb-md-0">
+                <img src="/images/photo_perso.jpeg" class="img-fluid rounded" width="180" alt="Photo de profil de Mohamed Diallo">
+            </div>
+            <div class="col-md-9">
+                <h1>{{ title }}</h1>
+                <p class="lead text-info">Objectif métier : Administrateur Réseaux et Cybersécurité</p>
+                <p>
+                    Je m'appelle Mohamed Diallo, je viens du Sénégal et je suis étudiant en première année de BUT Réseaux et Télécommunications à Roanne (France). 
+                    Je m'intéresse aux réseaux, à l'administration systèmes et au développement web. 
+                    Je recherche une alternance pour mettre en pratique mes compétences et découvrir le métier.
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <div class="container p-4 mb-4 border rounded">
+        <h2>Formations</h2>
+        <ul>
+            <li><strong>2026 - 2027 :</strong> BUT1 Réseaux et Télécommunications (R&T) — IUT de Roanne (Université Jean Monnet)</li>
+            <li><strong>2025 - 2026 :</strong> Baccalauréat (Série Scientifique) — Sénégal</li>
+        </ul>
+    </div>
+
+    <div class="container p-4 mb-4 border rounded">
+        <h2>Expériences Professionnelles et Projets</h2>
+        <ul>
+            <li>
+                <strong>SAÉ 1.03 (2026) :</strong> Audit WiFi, devis de baie réseau et recette de câblage cuivre à l'IUT de Roanne. 
+                <a href="/sae103" class="btn btn-sm btn-outline-info ms-2">Voir le détail</a>
+            </li>
+        </ul>
+    </div>
+
+    <div class="container p-4 mb-4 border rounded">
+        <h2>Compétences</h2>
+        <ul>
+            <li><strong>Réseaux :</strong> Adressage IPv4/IPv6, routage de base, câblage RJ45, audit WiFi (AirCheck G2), analyse de trames (Wireshark), simulation (Cisco Packet Tracer).</li>
+            <li><strong>Systèmes :</strong> Installation et administration sous Linux (Ubuntu) et Windows.</li>
+            <li><strong>Programmation et Web :</strong> Python (bases et Scapy), HTML5, CSS3 (Bootstrap/Bootswatch), PHP et Symfony.</li>
+        </ul>
+    </div>
+
+    <div class="container p-4 border rounded">
+        <h2>Télécharger mon CV (PDF)</h2>
+        <p>Veuillez renseigner ces informations pour accéder au téléchargement de mon CV complet :</p>
+        <form action="/documents/cv_mohamed_diallo.pdf" method="get" target="_blank">
+            <div class="mb-3">
+                <label for="nom_recruteur" class="form-label">Votre nom</label>
+                <input type="text" id="nom_recruteur" name="nom" class="form-control" required>
+            </div>
+            <div class="mb-3">
+                <label for="entreprise" class="form-label">Entreprise / Organisme</label>
+                <input type="text" id="entreprise" name="entreprise" class="form-control" required>
+            </div>
+            <div class="mb-3">
+                <label for="email_recruteur" class="form-label">Votre e-mail</label>
+                <input type="email" id="email_recruteur" name="email" class="form-control" required>
+            </div>
+            <button type="submit" class="btn btn-primary">Télécharger le CV (PDF)</button>
+        </form>
+    </div>
 {% endblock %}

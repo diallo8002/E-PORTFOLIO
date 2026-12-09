@@ -1,20 +1,24 @@
 {% extends 'base.html.twig' %}
 
-{% block title %}Salut PortailController!{% endblock %}
+{% block title %}Accueil - Mohamed Diallo{% endblock %}
 
 {% block body %}
-<style>
-    .example-wrapper { margin: 1em auto; max-width: 800px; width: 95%; font: 18px/1.5 sans-serif; }
-    .example-wrapper code { background: #F5F5F5; padding: 2px 6px; }
-</style>
+    <div class="container p-4 mb-4 border rounded">
+        <h1>DIALLO Mohamed</h1>
+        <p><strong>Groupe TP :</strong> RT1-TP_A1 — BUT1 Réseaux et Télécommunications (IUT de Roanne)</p>
+        <p>
+            Welcome to my personal website. I am a first-year student in Networks and Telecommunications, 
+            interested in network administration, cybersecurity, and web development.
+        </p>
+        <a href="/cv" class="btn btn-primary">Voir mon CV</a>
+        <a href="/portfolio" class="btn btn-secondary">Mon E-Portfolio</a>
+    </div>
 
-<div class="example-wrapper">
-    <h1>Hello {{ controller_name }}! ✅</h1>
-
-    This friendly message is coming from:
-    <ul>
-        <li>Your controller at <code>C:/A1_diallo_mohamed/src/Controller/PortailController.php</code></li>
-        <li>Your template at <code>C:/A1_diallo_mohamed/templates/portail/index.html.twig</code></li>
-    </ul>
-</div>
+    <div class="container p-4 border rounded">
+        <h2>Pour en savoir plus</h2>
+        <p>
+            Discover my hobbies, passions, and personal projects outside of my university studies.
+        </p>
+        <a href="/en-savoir-plus" class="btn btn-info">En savoir plus</a>
+    </div>
 {% endblock %}
