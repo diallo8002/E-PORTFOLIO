@@ -10,6 +10,7 @@
         intitule: "Comprendre l'architecture et les fondements des systèmes numériques, les principes du codage de l'information, des communications et de l'Internet.",
         ressources: "R1.01b, R1.02, R1.06",
         note: "2 / 4",
+        pourcentage: 50,
         image: "images/preuve_rt1_wireshark.png",
         legende: "Preuve (23/11/2026) : Analyse d'une trame FTP sous Wireshark (R1.02).",
         gibbs: [
@@ -27,6 +28,7 @@
         intitule: "Déployer des supports de transmission.",
         ressources: "R1.05, SAÉ 1.03",
         note: "3 / 4",
+        pourcentage: 75,
         image: "images/preuve_rt2_cableiq.png",
         legende: "Preuve (05/10/2026) : Diagnostic d'inversion de fils sur la prise C3 avec le testeur Fluke CableIQ (SAÉ 1.03).",
         gibbs: [
@@ -44,6 +46,7 @@
         intitule: "Lire, exécuter, corriger et modifier un programme.",
         ressources: "R1.07, SAÉ 1.05",
         note: "2 / 4",
+        pourcentage: 50,
         image: "images/preuve_rt3_python.png",
         legende: "Preuve (15/10/2026) : Code et exécution de la calculatrice simple en Python dans VS Code (R1.07).",
         gibbs: [
@@ -57,38 +60,57 @@
     }
 ] %}
 
-<div class="container my-4">
-    <div class="p-4 mb-4 bg-light border rounded">
-        <h1 class="mb-2">Mon E-Portfolio — BUT1 Réseaux & Télécommunications</h1>
-        <p class="lead mb-0">Présentation de mes trois compétences du semestre 1 avec preuves et analyse réflexive (modèle de Gibbs).</p>
+<div class="container my-5">
+    <div class="p-4 mb-5 bg-light border rounded-3 shadow-sm">
+        <span class="badge bg-primary mb-2">Semestre 1 — BUT1 R&T</span>
+        <h1 class="display-6 fw-bold text-dark mb-2">Mon E-Portfolio</h1>
+        <p class="lead text-secondary mb-0">
+            Présentation de mes trois compétences du semestre 1 avec preuves concrètes et analyse réflexive (modèle de Gibbs).
+        </p>
     </div>
 
     {% for item in competences %}
-    <div class="card mb-4 shadow-sm">
-        <div class="card-header bg-primary text-white">
-            <h2 class="h4 mb-0">{{ item.titre }}</h2>
+    <div class="card mb-5 shadow border-0 overflow-hidden">
+        <div class="card-header bg-primary text-white py-3">
+            <h2 class="h4 mb-0 fw-bold">{{ item.titre }}</h2>
         </div>
-        <div class="card-body">
-            <div class="d-flex justify-content-between align-items-center mb-2">
-                <h3 class="h5 text-primary mb-0">{{ item.ac }}</h3>
-                <span class="badge bg-secondary fs-6">Auto-évaluation AC : {{ item.note }}</span>
+        <div class="card-body p-4">
+            <div class="row align-items-center mb-3">
+                <div class="col-md-8">
+                    <h3 class="h5 text-primary fw-bold mb-1">{{ item.ac }}</h3>
+                    <p class="text-muted small mb-0">
+                        <strong>Intitulé :</strong> {{ item.intitule }}<br>
+                        <strong>Ressources / SAÉ :</strong> {{ item.ressources }}
+                    </p>
+                </div>
+                <div class="col-md-4 mt-3 mt-md-0">
+                    <div class="d-flex justify-content-between small fw-bold mb-1">
+                        <span>Auto-évaluation AC</span>
+                        <span class="text-primary">{{ item.note }}</span>
+                    </div>
+                    <div class="progress" style="height: 10px;">
+                        <div class="progress-bar bg-primary" role="progressbar"
+                             style="width: {{ item.pourcentage }}%;"
+                             aria-valuenow="{{ item.pourcentage }}" aria-valuemin="0" aria-valuemax="100">
+                        </div>
+                    </div>
+                </div>
             </div>
-            <p class="text-muted mb-3">
-                <strong>Intitulé :</strong> {{ item.intitule }}<br>
-                <strong>Ressources / SAÉ :</strong> {{ item.ressources }}
-            </p>
+
+            <hr class="my-3">
+
             <div class="row g-4 align-items-start">
                 <div class="col-md-6">
                     <div class="border rounded p-2 bg-light text-center">
-                        <img src="{{ asset(item.image) }}" alt="{{ item.ac }}" class="img-fluid rounded">
+                        <img src="{{ asset(item.image) }}" alt="{{ item.ac }}" class="img-fluid rounded shadow-sm">
                         <small class="d-block text-muted mt-2">{{ item.legende }}</small>
                     </div>
                 </div>
                 <div class="col-md-6">
-                    <h4 class="h6 fw-bold">Analyse réflexive (Modèle de Gibbs)</h4>
+                    <h4 class="h6 fw-bold text-dark mb-3">Analyse réflexive (Modèle de Gibbs)</h4>
                     <ul class="list-group list-group-flush small">
                         {% for etape in item.gibbs %}
-                            <li class="list-group-item">{{ etape }}</li>
+                            <li class="list-group-item px-0">{{ etape }}</li>
                         {% endfor %}
                     </ul>
                 </div>

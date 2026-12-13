@@ -34,12 +34,6 @@ final class PortailController extends AbstractController
         return $this->render('portail/portfolio.html.twig');
     }
 
-    #[Route('/procedures', name: 'app_procedures')]
-    public function procedures(): Response
-    {
-        return $this->render('portail/procedures.html.twig');
-    }
-
     #[Route('/sae103', name: 'app_sae103')]
     public function sae103(): Response
     {

@@ -3,24 +3,47 @@
 {% block title %}Pour en savoir plus - Mohamed Diallo{% endblock %}
 
 {% block body %}
-    <h1>More About Me</h1>
-    <p>Here are my two main passions outside of university.</p>
-
-    <div class="container p-3 mb-4 border rounded">
-        <h2>Football and Sport</h2>
-        <img src="/images/football.jpg" class="img-fluid rounded my-2" alt="Ballon de football sur un terrain">
-        <p>
-            I love football and sport. I like playing with my friends. Sport helps me stay healthy and work well in a team.
+<div class="container my-5">
+    <div class="p-4 mb-5 bg-light border rounded-3 shadow-sm text-center">
+        <span class="badge bg-primary mb-2">Personal Interests</span>
+        <h1 class="display-6 fw-bold text-dark mb-2">More About Me</h1>
+        <p class="lead text-secondary mb-0">
+            Here are my two main passions outside of university.
         </p>
     </div>
 
-    <div class="container p-3 mb-4 border rounded">
-        <h2>Traveling</h2>
-        <img src="/images/voyage.jpg" class="img-fluid rounded my-2" alt="Paysage de voyage">
-        <p>
-            I also love traveling. Visiting new places helps me discover different cultures and open my mind.
-        </p>
+    <div class="row g-4">
+        {# Carte 1 : Football #}
+        <div class="col-md-6">
+            <div class="card h-100 shadow-sm border-0 overflow-hidden">
+                <img src="{{ asset('images/football.jpg') }}" alt="Football and Sport"
+                     class="card-img-top" style="height: 280px; object-fit: cover;">
+                <div class="card-body p-4">
+                    <h2 class="h4 fw-bold text-primary mb-3">Football and Sport</h2>
+                    <p class="card-text text-secondary mb-0">
+                        I love football and sport. I like playing with my friends. Sport helps me stay healthy and work well in a team.
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        {# Carte 2 : Traveling #}
+        <div class="col-md-6">
+            <div class="card h-100 shadow-sm border-0 overflow-hidden">
+                <img src="{{ asset('images/voyage.jpg') }}" alt="Traveling"
+                     class="card-img-top" style="height: 280px; object-fit: cover;">
+                <div class="card-body p-4">
+                    <h2 class="h4 fw-bold text-primary mb-3">Traveling</h2>
+                    <p class="card-text text-secondary mb-0">
+                        I also love traveling. Visiting new places helps me discover different cultures and open my mind.
+                    </p>
+                </div>
+            </div>
+        </div>
     </div>
 
-    <a href="/" class="btn btn-secondary">Retour à l'accueil</a>
+    <div class="text-center mt-5">
+        <a href="/" class="btn btn-outline-secondary px-4">Retour à l'accueil</a>
+    </div>
+</div>
 {% endblock %}

@@ -3,67 +3,237 @@
 {% block title %}Mon CV - Mohamed Diallo{% endblock %}
 
 {% block body %}
-    <div class="container p-4 mb-4 border rounded">
-        <div class="row align-items-center">
-            <div class="col-md-3 text-center mb-3 mb-md-0">
-                <img src="/images/photo_perso.jpeg" class="img-fluid rounded" width="180" alt="Photo de profil de Mohamed Diallo">
+<style>
+    .cv-sheet {
+        border-radius: 1rem;
+        overflow: hidden;
+        max-width: 920px;
+    }
+    .cv-sidebar {
+        background: linear-gradient(180deg, #1b1e24 0%, #2b303a 100%);
+        color: #ffffff;
+    }
+    .cv-section-title {
+        font-size: 0.85rem;
+        letter-spacing: 1px;
+        text-transform: uppercase;
+        font-weight: 700;
+        color: #e95420;
+        border-bottom: 2px solid rgba(233, 84, 32, 0.35);
+        padding-bottom: 4px;
+        margin-bottom: 12px;
+    }
+    .cv-text {
+        color: #212529;
+        line-height: 1.5;
+    }
+    .skill-pill {
+        display: inline-block;
+        background: rgba(255, 255, 255, 0.14);
+        border: 1px solid rgba(255, 255, 255, 0.25);
+        color: #fff;
+        font-size: 0.72rem;
+        padding: 3px 8px;
+        border-radius: 50rem;
+        margin: 2px 2px 4px 0;
+    }
+    .cv-timeline {
+        border-left: 2px solid #e95420;
+        padding-left: 14px;
+        position: relative;
+    }
+    .cv-timeline-item {
+        position: relative;
+        margin-bottom: 12px;
+    }
+    .cv-timeline-item::before {
+        content: "";
+        width: 10px;
+        height: 10px;
+        background: #e95420;
+        border-radius: 50%;
+        position: absolute;
+        left: -20px;
+        top: 5px;
+    }
+</style>
+
+<div class="container my-4">
+    {# ==================== CV PRO EN 1 PAGE ==================== #}
+    <div class="cv-sheet bg-white shadow-lg border mx-auto">
+        <div class="row g-0">
+
+            {# COLONNE GAUCHE #}
+            <div class="col-4 cv-sidebar p-4">
+                <div class="text-center mb-4">
+                    <img src="{{ asset('images/photo_perso.jpeg') }}" alt="Mohamed Diallo"
+                         class="rounded-circle border border-3 border-primary shadow"
+                         style="width: 125px; height: 125px; object-fit: cover;">
+                </div>
+
+                <div class="cv-section-title">Contact</div>
+                <ul class="list-unstyled small mb-4 text-white" style="font-size: 0.8rem;">
+                    <li class="mb-2">📧 mouhamed80027002@gmail.com</li>
+                    <li class="mb-2">📞 07 73 45 68 51</li>
+                    <li class="mb-2">📍 Roanne, France</li>
+                    <li class="mb-2">🎓 IUT de Roanne (BUT1 R&T)</li>
+                    <li class="mb-1">💻 github.com/diallo8002</li>
+                </ul>
+
+                <div class="cv-section-title">Compétences</div>
+                <div class="mb-3">
+                    <div class="small fw-bold mb-1 text-white" style="font-size: 0.78rem;">Réseaux</div>
+                    <span class="skill-pill">IPv4 / IPv6</span>
+                    <span class="skill-pill">Routage</span>
+                    <span class="skill-pill">Wireshark</span>
+                    <span class="skill-pill">Packet Tracer</span>
+                    <span class="skill-pill">Fluke CableIQ</span>
+                    <span class="skill-pill">Audit WiFi</span>
+                </div>
+                <div class="mb-3">
+                    <div class="small fw-bold mb-1 text-white" style="font-size: 0.78rem;">Systèmes</div>
+                    <span class="skill-pill">Linux (Ubuntu)</span>
+                    <span class="skill-pill">Windows</span>
+                </div>
+                <div class="mb-4">
+                    <div class="small fw-bold mb-1 text-white" style="font-size: 0.78rem;">Développement</div>
+                    <span class="skill-pill">Python / Scapy</span>
+                    <span class="skill-pill">PHP / Symfony</span>
+                    <span class="skill-pill">HTML5 / CSS3</span>
+                    <span class="skill-pill">Bootstrap</span>
+                    <span class="skill-pill">Git / GitHub</span>
+                </div>
+
+                <div class="cv-section-title">Langues</div>
+                <div class="mb-2 text-white" style="font-size: 0.78rem;">
+                    <div class="d-flex justify-content-between mb-1">
+                        <span>Français</span><span>Courant</span>
+                    </div>
+                    <div class="progress bg-secondary" style="height: 5px;">
+                        <div class="progress-bar bg-primary" style="width: 95%;"></div>
+                    </div>
+                </div>
+                <div class="mb-4 text-white" style="font-size: 0.78rem;">
+                    <div class="d-flex justify-content-between mb-1">
+                        <span>Anglais</span><span>Technique</span>
+                    </div>
+                    <div class="progress bg-secondary" style="height: 5px;">
+                        <div class="progress-bar bg-primary" style="width: 65%;"></div>
+                    </div>
+                </div>
+
+                <div class="cv-section-title">Centres d'intérêt</div>
+                <ul class="list-unstyled small mb-0 text-white" style="font-size: 0.8rem;">
+                    <li class="mb-1">⚽ Football & sport collectif</li>
+                    <li>✈️ Voyages & découverte</li>
+                </ul>
             </div>
-            <div class="col-md-9">
-                <h1>{{ title }}</h1>
-                <p class="lead text-info">Objectif métier : Administrateur Réseaux et Cybersécurité</p>
-                <p>
-                    Je m'appelle Mohamed Diallo, je viens du Sénégal et je suis étudiant en première année de BUT Réseaux et Télécommunications à Roanne (France). 
-                    Je m'intéresse aux réseaux, à l'administration systèmes et au développement web. 
-                    Je recherche une alternance ou un stage d'apprentissage  pour mettre en pratique mes compétences et découvrir le métier.
-                </p>
+
+            {# COLONNE DROITE #}
+            <div class="col-8 p-4">
+                <div class="border-bottom pb-3 mb-3">
+                    <div class="d-flex justify-content-between align-items-start">
+                        <div>
+                            <h1 class="fw-bold text-dark mb-0" style="font-size: 2rem;">Mohamed DIALLO</h1>
+                            <p class="text-primary fw-semibold mb-0" style="font-size: 1.05rem;">
+                                Administrateur Réseaux & Cybersécurité
+                            </p>
+                        </div>
+                        <span class="badge bg-primary px-3 py-2 rounded-pill">Recherche d'alternance</span>
+                    </div>
+                </div>
+
+                <div class="mb-4">
+                    <div class="cv-section-title">Profil</div>
+                    <p class="small cv-text mb-0">
+                        Étudiant en première année de BUT Réseaux et Télécommunications à l'IUT de Roanne, passionné par les infrastructures réseaux, l'administration systèmes et le développement web. Rigoureux et motivé, je recherche une alternance pour mettre en pratique mes compétences techniques sur le terrain.
+                    </p>
+                </div>
+
+                <div class="mb-4">
+                    <div class="cv-section-title">Formations</div>
+                    <div class="cv-timeline">
+                        <div class="cv-timeline-item">
+                            <div class="d-flex justify-content-between align-items-center">
+                                <strong class="text-dark small">BUT Réseaux & Télécommunications (1re année)</strong>
+                                <span class="badge bg-light text-dark border">2026 – 2027</span>
+                            </div>
+                            <div class="cv-text" style="font-size: 0.8rem;">IUT de Roanne — Université Jean Monnet</div>
+                        </div>
+                        <div class="cv-timeline-item mb-0">
+                            <div class="d-flex justify-content-between align-items-center">
+                                <strong class="text-dark small">Baccalauréat Série Scientifique</strong>
+                                <span class="badge bg-light text-dark border">2025 – 2026</span>
+                            </div>
+                            <div class="cv-text" style="font-size: 0.8rem;">Sénégal</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div>
+                    <div class="cv-section-title">Projets Universitaires (SAÉ)</div>
+                    <div class="cv-timeline">
+                        <div class="cv-timeline-item">
+                            <div class="d-flex justify-content-between align-items-center">
+                                <strong class="text-dark small">SAÉ 1.03 — Recette câblage cuivre & Audit WiFi</strong>
+                                <span class="text-dark fw-semibold" style="font-size: 0.78rem;">2026</span>
+                            </div>
+                            <p class="cv-text mb-1" style="font-size: 0.8rem;">
+                                Contrôle de 32 prises RJ45 avec Fluke CableIQ, détection d'inversion de paires, audit WiFi (AirCheck G2) et devis de baie réseau.
+                            </p>
+                            <a href="/sae103" class="btn btn-sm btn-outline-primary py-0 d-print-none" style="font-size: 0.75rem;">Voir le détail</a>
+                        </div>
+
+                        <div class="cv-timeline-item">
+                            <div class="d-flex justify-content-between align-items-center">
+                                <strong class="text-dark small">SAÉ 1.04 — Site Web Personnel & E-Portfolio</strong>
+                                <span class="text-dark fw-semibold" style="font-size: 0.78rem;">2026</span>
+                            </div>
+                            <p class="cv-text mb-0" style="font-size: 0.8rem;">
+                                Conception et développement d'une application web sous Symfony, Twig et Bootstrap avec gestion de versions Git/GitHub.
+                            </p>
+                        </div>
+
+                        <div class="cv-timeline-item mb-0">
+                            <div class="d-flex justify-content-between align-items-center">
+                                <strong class="text-dark small">SAÉ 1.05 — Traitement de données en Python</strong>
+                                <span class="text-dark fw-semibold" style="font-size: 0.78rem;">2026</span>
+                            </div>
+                            <p class="cv-text mb-0" style="font-size: 0.8rem;">
+                                Développement de scripts Python sous VS Code pour extraire et traiter des données au format iCal.
+                            </p>
+                        </div>
+                    </div>
+                </div>
             </div>
         </div>
     </div>
 
-    <div class="container p-4 mb-4 border rounded">
-        <h2>Formations</h2>
-        <ul>
-            <li><strong>2026 - 2027 :</strong> BUT1 Réseaux et Télécommunications (R&T) — IUT de Roanne (Université Jean Monnet)</li>
-            <li><strong>2025 - 2026 :</strong> Baccalauréat (Série Scientifique) — Sénégal</li>
-        </ul>
+    {# ==================== FORMULAIRE (MASQUÉ EN PDF) ==================== #}
+    <div class="card shadow-sm mt-4 mx-auto border-0 d-print-none" style="max-width: 920px; border-radius: 1rem; overflow: hidden;">
+        <div class="card-header bg-primary text-white py-3">
+            <h2 class="h5 mb-0 fw-bold">Télécharger mon CV (PDF — 1 page)</h2>
+        </div>
+        <div class="card-body p-4">
+            <p class="text-dark small">Veuillez renseigner ces informations pour accéder au téléchargement de mon CV complet :</p>
+            <form action="/documents/cv_mohamed_diallo.pdf" method="get" target="_blank">
+                <div class="row g-3">
+                    <div class="col-md-4">
+                        <label for="nom_recruteur" class="form-label small fw-bold">Votre nom</label>
+                        <input type="text" id="nom_recruteur" name="nom" class="form-control" required>
+                    </div>
+                    <div class="col-md-4">
+                        <label for="entreprise" class="form-label small fw-bold">Entreprise / Organisme</label>
+                        <input type="text" id="entreprise" name="entreprise" class="form-control" required>
+                    </div>
+                    <div class="col-md-4">
+                        <label for="email_recruteur" class="form-label small fw-bold">Votre e-mail</label>
+                        <input type="email" id="email_recruteur" name="email" class="form-control" required>
+                    </div>
+                </div>
+                <button type="submit" class="btn btn-primary rounded-pill px-4 mt-3">Télécharger le CV (PDF)</button>
+            </form>
+        </div>
     </div>
-
-    <div class="container p-4 mb-4 border rounded">
-        <h2>Expériences Professionnelles et Projets</h2>
-        <ul>
-            <li>
-                <strong>SAÉ 1.03 (2026) :</strong> Audit WiFi, devis de baie réseau et recette de câblage cuivre à l'IUT de Roanne. 
-                <a href="/sae103" class="btn btn-sm btn-outline-info ms-2">Voir le détail</a>
-            </li>
-        </ul>
-    </div>
-
-    <div class="container p-4 mb-4 border rounded">
-        <h2>Compétences</h2>
-        <ul>
-            <li><strong>Réseaux :</strong> Adressage IPv4/IPv6, routage de base, câblage RJ45, audit WiFi (AirCheck G2), analyse de trames (Wireshark), simulation (Cisco Packet Tracer).</li>
-            <li><strong>Systèmes :</strong> Installation et administration sous Linux (Ubuntu) et Windows.</li>
-            <li><strong>Programmation et Web :</strong> Python (bases et Scapy), HTML5, CSS3 (Bootstrap/Bootswatch), PHP et Symfony.</li>
-        </ul>
-    </div>
-
-    <div class="container p-4 border rounded d-print-none">
-        <h2>Télécharger mon CV (PDF)</h2>
-        <p>Veuillez renseigner ces informations pour accéder au téléchargement de mon CV complet :</p>
-        <form action="/documents/cv_mohamed_diallo.pdf" method="get" target="_blank">
-            <div class="mb-3">
-                <label for="nom_recruteur" class="form-label">Votre nom</label>
-                <input type="text" id="nom_recruteur" name="nom" class="form-control" required>
-            </div>
-            <div class="mb-3">
-                <label for="entreprise" class="form-label">Entreprise / Organisme</label>
-                <input type="text" id="entreprise" name="entreprise" class="form-control" required>
-            </div>
-            <div class="mb-3">
-                <label for="email_recruteur" class="form-label">Votre e-mail</label>
-                <input type="email" id="email_recruteur" name="email" class="form-control" required>
-            </div>
-            <button type="submit" class="btn btn-primary">Télécharger le CV (PDF)</button>
-        </form>
-    </div>
+</div>
 {% endblock %}

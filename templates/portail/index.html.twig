@@ -3,22 +3,127 @@
 {% block title %}Accueil - Mohamed Diallo{% endblock %}
 
 {% block body %}
-    <div class="container p-4 mb-4 border rounded">
-        <h1>DIALLO Mohamed</h1>
-        <p><strong>Groupe TP :</strong> RT1-TP_A1 — BUT1 Réseaux et Télécommunications (IUT de Roanne)</p>
-        <p>
-            Welcome to my personal website. I am a first-year student in Networks and Telecommunications, 
-            interested in network administration, cybersecurity, and web development.
-        </p>
-        <a href="/cv" class="btn btn-primary">Voir mon CV</a>
-        <a href="/portfolio" class="btn btn-secondary">Mon E-Portfolio</a>
+<style>
+    @keyframes fadeInUp {
+        from { opacity: 0; transform: translateY(24px); }
+        to { opacity: 1; transform: translateY(0); }
+    }
+    .anim-up { animation: fadeInUp 0.65s ease forwards; }
+    .anim-delay-1 { animation-delay: 0.15s; opacity: 0; }
+    .anim-delay-2 { animation-delay: 0.30s; opacity: 0; }
+    .anim-delay-3 { animation-delay: 0.45s; opacity: 0; }
+
+    .hero-banner {
+        background: linear-gradient(135deg, #1f1c2c 0%, #3a231c 55%, #e95420 100%);
+        color: #fff;
+        border-radius: 1rem;
+        position: relative;
+        overflow: hidden;
+    }
+    .hero-photo {
+        width: 170px;
+        height: 170px;
+        object-fit: cover;
+        border: 4px solid rgba(255, 255, 255, 0.85);
+        box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
+        transition: transform 0.3s ease;
+    }
+    .hero-photo:hover {
+        transform: scale(1.05);
+    }
+    .feature-card {
+        border: none;
+        border-radius: 1rem;
+        border-top: 4px solid #e95420;
+        transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+    .feature-card:hover {
+        transform: translateY(-8px);
+        box-shadow: 0 16px 32px rgba(233, 84, 32, 0.15) !important;
+    }
+    .icon-circle {
+        width: 48px;
+        height: 48px;
+        border-radius: 50%;
+        background: rgba(233, 84, 32, 0.12);
+        color: #e95420;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.4rem;
+    }
+</style>
+
+<div class="container my-5">
+    {# Bannière Hero dynamique #}
+    <div class="hero-banner p-4 p-md-5 mb-5 shadow-lg anim-up">
+        <div class="row align-items-center g-4">
+            <div class="col-md-8">
+                <span class="badge bg-light text-primary fw-bold px-3 py-2 rounded-pill mb-3">
+                    BUT1 Réseaux & Télécommunications — RT1-TP_A1
+                </span>
+                <h1 class="display-4 fw-bold mb-2">Mohamed DIALLO</h1>
+                <p class="fs-5 text-white-50 fw-semibold mb-3">
+                    Futur Administrateur Réseaux & Cybersécurité
+                </p>
+                <p class="lead mb-4" style="font-size: 1.05rem;">
+                    Welcome to my personal website. I am a first-year student in Networks and Telecommunications at IUT de Roanne, passionate about network administration, cybersecurity, and web development.
+                </p>
+                <div class="d-flex flex-wrap gap-3">
+                    <a href="/cv" class="btn btn-light text-primary fw-bold btn-lg px-4 shadow-sm">
+                        Voir mon CV
+                    </a>
+                    <a href="/portfolio" class="btn btn-outline-light fw-semibold btn-lg px-4">
+                        Mon E-Portfolio
+                    </a>
+                </div>
+            </div>
+            <div class="col-md-4 text-center">
+                <img src="{{ asset('images/photo_perso.jpeg') }}" alt="Mohamed Diallo" class="rounded-circle hero-photo">
+            </div>
+        </div>
     </div>
 
-    <div class="container p-4 border rounded">
-        <h2>Pour en savoir plus</h2>
-        <p>
-            Discover my hobbies, passions, and personal projects outside of my university studies.
-        </p>
-        <a href="/en-savoir-plus" class="btn btn-info">En savoir plus</a>
+    {# 3 Cartes interactives #}
+    <div class="row g-4">
+        <div class="col-md-4 anim-up anim-delay-1">
+            <div class="card feature-card h-100 shadow-sm p-4">
+                <div class="icon-circle mb-3">📄</div>
+                <h2 class="h5 fw-bold text-dark">Mon CV</h2>
+                <p class="text-muted small flex-grow-1">
+                    Découvrez mon parcours scolaire, mes compétences techniques et téléchargez mon CV professionnel en une page PDF.
+                </p>
+                <a href="/cv" class="btn btn-primary btn-sm rounded-pill px-3 align-self-start">
+                    Accéder au CV →
+                </a>
+            </div>
+        </div>
+
+        <div class="col-md-4 anim-up anim-delay-2">
+            <div class="card feature-card h-100 shadow-sm p-4">
+                <div class="icon-circle mb-3">🎯</div>
+                <h2 class="h5 fw-bold text-dark">Mon E-Portfolio</h2>
+                <p class="text-muted small flex-grow-1">
+                    Explorez mes trois compétences du semestre 1 (RT1, RT2, RT3), mes preuves concrètes de TP/SAÉ et mon analyse réflexive.
+                </p>
+                <a href="/portfolio" class="btn btn-primary btn-sm rounded-pill px-3 align-self-start">
+                    Voir le Portfolio →
+                </a>
+            </div>
+        </div>
+
+        <div class="col-md-4 anim-up anim-delay-3">
+            <div class="card feature-card h-100 shadow-sm p-4">
+                <div class="icon-circle mb-3">🌍</div>
+                <h2 class="h5 fw-bold text-dark">Pour en savoir plus</h2>
+                <p class="text-muted small flex-grow-1">
+                    Discover my hobbies, passions, and personal interests outside of my university studies.
+                </p>
+                <a href="/en-savoir-plus" class="btn btn-primary btn-sm rounded-pill px-3 align-self-start">
+                    En savoir plus →
+                </a>
+            </div>
+        </div>
     </div>
+</div>
 {% endblock %}
