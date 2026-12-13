@@ -1,7 +1,100 @@
 {% extends 'base.html.twig' %}
 
-{% block title %}Titre de la page{% endblock %}
+{% block title %}E-Portfolio - Mohamed Diallo{% endblock %}
 
 {% block body %}
-    <h1>Page en construction</h1>
+{% set competences = [
+    {
+        titre: "Compétence RT1 : Administrer les réseaux et l'Internet",
+        ac: "Apprentissage Critique AC11.02",
+        intitule: "Comprendre l'architecture et les fondements des systèmes numériques, les principes du codage de l'information, des communications et de l'Internet.",
+        ressources: "R1.01b, R1.02, R1.06",
+        note: "2 / 4",
+        image: "images/preuve_rt1_wireshark.png",
+        legende: "Preuve (23/11/2026) : Analyse d'une trame FTP sous Wireshark (R1.02).",
+        gibbs: [
+            "1. Expérience : J'ai testé la connexion vers un serveur avec ping et ipconfig, puis j'ai capturé et filtré des trames ICMP, DNS et FTP dans Wireshark.",
+            "2. Sentiments : J'ai bien galéré au début et j'étais un peu perdu face à tous ces paquets affichés dans Wireshark.",
+            "3. Évaluation : J'ai réussi à utiliser les filtres Wireshark (dns, icmp, ftp) pour trier les paquets. Par contre, j'ai encore du mal à lire en détail l'intérieur d'un paquet et le rôle des ports.",
+            "4. Analyse : J'ai utilisé les filtres d'affichage pour isoler les bons échanges et j'ai commencé à repérer les différentes couches d'un paquet (Ethernet, IPv4, TCP) dans mon cours.",
+            "5. Conclusion : J'ai compris comment trier du trafic réseau avec Wireshark, mais j'ai encore besoin de pratiquer pour bien maîtriser la lecture des couches et des ports.",
+            "6. Plan d'action : Pour m'améliorer, je vais relire mon cours sur les couches réseau et refaire une capture Wireshark en m'entraînant à lire les détails d'un paquet et les ports avant le début du semestre 2."
+        ]
+    },
+    {
+        titre: "Compétence RT2 : Connecter les entreprises et les usagers",
+        ac: "Apprentissage Critique AC12.03",
+        intitule: "Déployer des supports de transmission.",
+        ressources: "R1.05, SAÉ 1.03",
+        note: "3 / 4",
+        image: "images/preuve_rt2_cableiq.png",
+        legende: "Preuve (05/10/2026) : Diagnostic d'inversion de fils sur la prise C3 avec le testeur Fluke CableIQ (SAÉ 1.03).",
+        gibbs: [
+            "1. Expérience : Lors de la SAÉ 1.03, j'ai testé 32 prises réseau dans la salle G007 avec l'appareil Fluke CableIQ et j'ai présenté mes résultats à l'oral.",
+            "2. Sentiments : J'étais en confiance pendant les tests en salle, mais stressé et pas encore à l'aise pour parler à l'oral et en anglais.",
+            "3. Évaluation : Le test des câbles a bien fonctionné et j'ai trouvé une panne sur la prise C3. Le passage à l'oral en anglais a été le point le plus difficile.",
+            "4. Analyse : L'appareil CableIQ m'a permis de voir directement sur l'écran que les fils 1 et 2 étaient inversés. À l'oral, c'est le manque de vocabulaire en anglais qui m'a bloqué.",
+            "5. Conclusion : J'ai retenu comment diagnostiquer un câble défectueux, mais aussi qu'un bon technicien doit savoir expliquer simplement son travail.",
+            "6. Plan d'action : Pour m'améliorer à l'oral et en anglais, je vais réviser le vocabulaire technique vu en cours d'anglais et m'entraîner à faire de courtes présentations à voix haute durant le semestre 2."
+        ]
+    },
+    {
+        titre: "Compétence RT3 : Créer des outils et des applications informatiques pour les R&T",
+        ac: "Apprentissage Critique AC13.02",
+        intitule: "Lire, exécuter, corriger et modifier un programme.",
+        ressources: "R1.07, SAÉ 1.05",
+        note: "2 / 4",
+        image: "images/preuve_rt3_python.png",
+        legende: "Preuve (15/10/2026) : Code et exécution de la calculatrice simple en Python dans VS Code (R1.07).",
+        gibbs: [
+            "1. Expérience : En TP de R1.07, j'ai testé et exécuté un programme de calculatrice en Python (calculatrice.py) dans VS Code.",
+            "2. Sentiments : Comme je suis arrivé un peu plus tard dans le BUT, j'étais perdu au début des TD Python qui avaient déjà commencé.",
+            "3. Évaluation : J'arrive à lancer le programme et à comprendre les lignes simples (if, print), mais j'ai encore besoin d'aide pour écrire un code tout seul.",
+            "4. Analyse : Comme j'ai rejoint le BUT après le début du module, il me manquait les premières bases de la syntaxe Python.",
+            "5. Conclusion : J'ai compris le principe d'un petit script avec de l'aide, même si j'ai encore besoin de pratiquer pour être autonome.",
+            "6. Plan d'action : Pendant les vacances, je vais revoir les premiers exercices simples de R1.07 à mon rythme pour bien fixer les bases."
+        ]
+    }
+] %}
+
+<div class="container my-4">
+    <div class="p-4 mb-4 bg-light border rounded">
+        <h1 class="mb-2">Mon E-Portfolio — BUT1 Réseaux & Télécommunications</h1>
+        <p class="lead mb-0">Présentation de mes trois compétences du semestre 1 avec preuves et analyse réflexive (modèle de Gibbs).</p>
+    </div>
+
+    {% for item in competences %}
+    <div class="card mb-4 shadow-sm">
+        <div class="card-header bg-primary text-white">
+            <h2 class="h4 mb-0">{{ item.titre }}</h2>
+        </div>
+        <div class="card-body">
+            <div class="d-flex justify-content-between align-items-center mb-2">
+                <h3 class="h5 text-primary mb-0">{{ item.ac }}</h3>
+                <span class="badge bg-secondary fs-6">Auto-évaluation AC : {{ item.note }}</span>
+            </div>
+            <p class="text-muted mb-3">
+                <strong>Intitulé :</strong> {{ item.intitule }}<br>
+                <strong>Ressources / SAÉ :</strong> {{ item.ressources }}
+            </p>
+            <div class="row g-4 align-items-start">
+                <div class="col-md-6">
+                    <div class="border rounded p-2 bg-light text-center">
+                        <img src="{{ asset(item.image) }}" alt="{{ item.ac }}" class="img-fluid rounded">
+                        <small class="d-block text-muted mt-2">{{ item.legende }}</small>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <h4 class="h6 fw-bold">Analyse réflexive (Modèle de Gibbs)</h4>
+                    <ul class="list-group list-group-flush small">
+                        {% for etape in item.gibbs %}
+                            <li class="list-group-item">{{ etape }}</li>
+                        {% endfor %}
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+    {% endfor %}
+</div>
 {% endblock %}
