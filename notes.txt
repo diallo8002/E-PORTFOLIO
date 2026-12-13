@@ -1,0 +1,43 @@
+Ajouter la route dans src/Controller/PortailController.php
+
+#[Route('/contact', name: 'app_contact')]
+    public function contact(): Response
+    {
+        return $this->render('portail/contact.html.twig');
+    }
+
+
+Créer la page templates/portail/contact.html.twig
+
+{% extends 'base.html.twig' %}
+
+{% block title %}Contact - Mohamed Diallo{% endblock %}
+
+{% block body %}
+<div class="container my-5">
+    <div class="card shadow-sm border-0 p-4 mx-auto" style="max-width: 600px;">
+        <h1 class="h3 fw-bold text-primary mb-3">Me contacter</h1>
+        <p class="mb-2"><strong>E-mail :</strong> mouhamed80027002@gmail.com</p>
+        <p class="mb-2"><strong>Téléphone :</strong> 07 73 45 68 51</p>
+        <p class="mb-0"><strong>GitHub :</strong> github.com/diallo8002</p>
+    </div>
+</div>
+{% endblock %}
+
+
+
+Ajouter le lien dans le menu (templates/base.html.twig)juste après la ligne de E-Portfolio
+
+
+
+<li class="nav-item">
+    <a class="nav-link" href="/contact">Contact</a>
+</li>
+
+
+
+
+
+
+
+
